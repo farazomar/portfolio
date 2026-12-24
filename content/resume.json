@@ -2,13 +2,13 @@
   "experience": [
     {
       "company": "Loblaw Companies Limited",
-      "role": "Machine Learning Software Developer I",
+      "role": "*Machine Learning* Software Developer I",
       "start": "Nov 2026",
       "end": "Present",
       "location": "Brampton, On",
       "points": [
-        "Integrated LiteLLM as a unified model gateway alongside Qdrant collections, Points API operations, and metadata payload filters for scoped semantic retrieval, keeping embedding widths aligned with vector index dimensions",
-        "Operated containerized ML workloads on Kubernetes (Deployments, ConfigMaps, Secrets, webhooks) with ArgoCD and environment-specific Helm values under GitOps, integrated GCS and Pub/Sub under least-privilege IAM and Workload Identity, and instrumented services with OpenTelemetry metrics and traces."
+        "Integrated **LiteLLM** as a unified model gateway alongside Qdrant collections, Points API operations, and metadata payload filters for scoped semantic retrieval, keeping embedding widths aligned with vector index dimensions",
+        "Operated containerized ML workloads on **Kubernetes** (Deployments, ConfigMaps, Secrets, webhooks) with ArgoCD and environment-specific Helm values under GitOps, integrated GCS and Pub/Sub under least-privilege IAM and Workload Identity, and instrumented services with OpenTelemetry metrics and traces."
       ],
       "tags": [
         "Python",
