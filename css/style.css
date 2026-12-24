@@ -319,6 +319,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .mobile-menu nav a:nth-child(3) { transition-delay: 0.15s; }
 .mobile-menu nav a:nth-child(4) { transition-delay: 0.2s; }
 .mobile-menu nav a:nth-child(5) { transition-delay: 0.25s; }
+.mobile-menu nav a:nth-child(6) { transition-delay: 0.3s; }
 .mobile-menu nav a:hover { color: var(--accent); }
 .mobile-menu nav a .mono { color: var(--accent); font-size: 0.8rem; }
 .mobile-menu-foot { margin-top: 3rem; color: var(--muted); }
@@ -524,33 +525,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   align-self: end;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin-top: clamp(3rem, 8vh, 5rem);
-}
-.stat {
-  background: var(--bg);
-  padding: 2rem 1.6rem 1.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  transition: background 0.4s ease;
-}
-.stat:hover { background: var(--bg-2); }
-.stat-value {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  line-height: 1;
-  color: var(--accent);
-}
-.stat-unit { font-size: 0.45em; vertical-align: 0.6em; margin-left: 0.1em; }
-.stat-label { color: var(--muted); line-height: 1.5; text-transform: none; letter-spacing: 0.02em; }
-
 /* ============ EXPERIENCE ============ */
 .timeline {
   position: relative;
@@ -661,10 +635,21 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   background: var(--accent-dim);
 }
 
+/* ============ PROJECTS ============ */
+/* cards reuse .edu-card, .job-points and .job-tags */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.2rem;
+  max-width: 1100px;
+}
+.project-card .job-points { margin-top: 1rem; }
+.project-link { color: var(--accent); margin-top: 1.2rem; }
+
 /* ============ SKILLS ============ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.2rem;
 }
 .skill-card {
@@ -709,17 +694,17 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .skill-card li:last-child { border-bottom: 0; }
 .skill-card li:hover { color: var(--ink); padding-left: 0.5rem; }
 
+.cert-list { display: grid; gap: 0.8rem; margin-top: 2.5rem; }
 .cert-bar {
   display: flex;
   align-items: center;
   gap: 1.4rem;
-  margin-top: 2.5rem;
   border: 1px solid var(--line);
   padding: 1.4rem 1.8rem;
   background: var(--bg-2);
   transition: border-color 0.4s ease, background 0.4s ease;
 }
-.cert-bar:hover { border-color: var(--accent); background: var(--accent-dim); }
+a.cert-bar:hover { border-color: var(--accent); background: var(--accent-dim); }
 .cert-badge {
   background: var(--accent);
   color: var(--bg);
@@ -869,7 +854,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   .hero-spark { opacity: 0.4; width: 70vw; top: auto; bottom: 18%; }
 
   .about-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-grid { grid-template-columns: 1fr; }
   .edu-grid { grid-template-columns: 1fr; }
 
@@ -878,9 +862,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 }
 
 @media (max-width: 560px) {
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .stat { padding: 1.4rem 1.1rem; }
-  .stat-value { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .cert-bar { flex-wrap: wrap; }
   .cert-arrow { margin-left: 0; }
   .contact-links { gap: 1.2rem; flex-direction: column; align-items: center; }
