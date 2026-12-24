@@ -6,8 +6,9 @@ backend:
   auth_methods: [token]
 
 site_url: https://farazomar.github.io/portfolio/
-media_folder: /assets/resume
-public_folder: assets/resume
+# Sveltia will not start without a media folder, even though no field uploads files.
+media_folder: /assets
+public_folder: assets
 
 collections:
   - name: portfolio
@@ -123,7 +124,6 @@ collections:
               - { name: email, label: Email, widget: string }
               - { name: phone, label: Phone, widget: string, required: false }
               - { name: linkedin, label: LinkedIn, widget: string, required: false }
-              - { name: resume_pdf, label: Resume PDF, widget: file, required: false, accept: "application/pdf,.pdf", hint: "The Resume link appears once a file is uploaded" }
 
           - name: hero
             label: Top of page

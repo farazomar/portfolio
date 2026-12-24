@@ -22,7 +22,7 @@ My personal portfolio: experience, projects, skills and contact details on a sin
 - **One source of content.** All the page text comes from `content/resume.json`.
 - **Owner-only editing.** The form at `/admin` can add, edit, remove and reorder entries. Saving requires write access to this repository.
 - **Automatic publishing.** Every change to `main` rebuilds and deploys the site.
-- **Safe builds.** Blank required fields, bad links or a missing resume PDF stop the build, and the live site stays as it was.
+- **Safe builds.** Blank required fields or bad links stop the build, and the live site stays as it was.
 - **Responsive and accessible.** Works on desktop and mobile, and respects the reduced-motion setting.
 
 ## How it works
@@ -55,7 +55,7 @@ My personal portfolio: experience, projects, skills and contact details on a sin
 │   └── config.yml                Defines the admin form
 ├── css/style.css                 Styles
 ├── js/main.js                    Animation and navigation
-├── assets/                       Images and uploaded resume PDFs
+├── assets/                       Images
 └── .github/workflows/deploy.yml  Build and deploy workflow
 ```
 
@@ -107,7 +107,6 @@ You can also edit `content/resume.json` and push to `main`.
 
 - `**bold**` and `*italic*` work in job roles, bullets, the intro, the About text, project summaries and degrees.
 - Emptying the list for Experience, Projects or Education hides that section and its menu link. Toolkit hides once both skills and certifications are empty.
-- The **Resume** link appears once a PDF has been uploaded under **Personal details**.
 
 ### Undoing a change
 

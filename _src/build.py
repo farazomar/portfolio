@@ -10,14 +10,14 @@ import shutil
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateError
 from markupsafe import Markup, escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-PUBLIC = ["css", "js", "admin", "favicon.ico", "Faraz_Omar_Resume.pdf"]
+PUBLIC = ["css", "js", "admin", "favicon.ico"]
 
 SECTIONS = [
     ("about", "About"),
@@ -74,23 +74,9 @@ def check(data):
             raise ContentError(f"link must start with https:// : {url}")
 
 
-def resume_file(data):
-    """Return the uploaded resume's path relative to the repo, or None."""
-    name = (data["person"].get("resume_pdf") or "").lstrip("/")
-    if not name:
-        return None
-    path = (ROOT / name).resolve()
-    if not path.is_relative_to(ROOT / "assets") or path.suffix.lower() != ".pdf":
-        raise ContentError(f"resume must be a PDF inside assets/: {name}")
-    if not path.is_file():
-        raise ContentError(f"resume file not found: {name}")
-    return path.relative_to(ROOT)
-
-
 def build():
     data = json.loads((ROOT / "content/resume.json").read_text(encoding="utf-8"))
     check(data)
-    resume = resume_file(data)
 
     # A section backed by an empty list is hidden, along with its nav links.
     sections = [
@@ -114,7 +100,6 @@ def build():
         **data,
         sections=sections,
         index={s["id"]: s["index"] for s in sections},
-        resume_url=quote(resume.as_posix()) if resume else None,
         year=date.today().year,
     )
 
@@ -127,9 +112,6 @@ def build():
             shutil.copytree(source, OUT / name, ignore=shutil.ignore_patterns(".*"))
         elif source.is_file():
             shutil.copy2(source, OUT / name)
-    if resume:
-        (OUT / resume).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / resume, OUT / resume)
     (OUT / "index.html").write_text(html, encoding="utf-8")
 
 
