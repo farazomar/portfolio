@@ -1,0 +1,164 @@
+# The form shown at /admin. Every key in content/resume.json is listed here.
+backend:
+  name: github
+  repo: farazomar/portfolio
+  branch: main
+  auth_methods: [token]
+
+site_url: https://farazomar.github.io/portfolio/
+media_folder: /assets/resume
+public_folder: assets/resume
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: resume
+        label: Resume content
+        file: content/resume.json
+        fields:
+          - name: experience
+            label: Experience
+            label_singular: Job
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{company}} ({{start}} – {{end}})"
+            fields:
+              - { name: company, label: Company, widget: string }
+              - { name: role, label: Role, widget: string, hint: "Wrap words in *asterisks* to highlight them" }
+              - { name: start, label: Start, widget: string, hint: "e.g. Jun 2025" }
+              - { name: end, label: End, widget: string, hint: "e.g. Dec 2025 or Present" }
+              - { name: location, label: Location, widget: string, required: false }
+              - name: points
+                label: Bullets
+                label_singular: Bullet
+                widget: list
+                field: { name: point, label: Bullet, widget: text, hint: "**bold** and *italic* work here" }
+              - name: tags
+                label: Tags
+                label_singular: Tag
+                widget: list
+                required: false
+                field: { name: tag, label: Tag, widget: string }
+
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: string, required: false }
+              - { name: summary, label: Summary, widget: text, required: false }
+              - name: points
+                label: Bullets
+                label_singular: Bullet
+                widget: list
+                required: false
+                field: { name: point, label: Bullet, widget: text }
+              - name: tags
+                label: Tags
+                label_singular: Tag
+                widget: list
+                required: false
+                field: { name: tag, label: Tag, widget: string }
+              - { name: url, label: Link, widget: string, required: false, hint: "Starts with https://" }
+
+          - name: skills
+            label: Toolkit
+            label_singular: Skill group
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Group name, widget: string }
+              - name: items
+                label: Skills
+                label_singular: Skill
+                widget: list
+                field: { name: item, label: Skill, widget: string }
+
+          - name: certifications
+            label: Certifications
+            label_singular: Certification
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{name}}"
+            fields:
+              - { name: badge, label: Short code, widget: string, required: false, hint: "e.g. PL-300" }
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: Link, widget: string, required: false, hint: "Starts with https://" }
+
+          - name: education
+            label: Education
+            label_singular: Degree
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{school}}"
+            fields:
+              - { name: school, label: School, widget: string }
+              - { name: degree, label: Degree, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: start, label: Start, widget: string }
+              - { name: end, label: End, widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+
+          - name: person
+            label: Personal details
+            widget: object
+            collapsed: true
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: headline, label: Headline, widget: string }
+              - { name: location, label: Location, widget: string, hint: "e.g. Brampton, ON" }
+              - { name: country, label: Country, widget: string, required: false }
+              - { name: currently, label: Current role, widget: string, hint: "Shown at the top of the page. Update it when you change jobs" }
+              - { name: status, label: Status, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: resume_pdf, label: Resume PDF, widget: file, required: false, accept: "application/pdf,.pdf", hint: "The Resume link appears once a file is uploaded" }
+
+          - name: hero
+            label: Top of page
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Line above name, widget: string }
+              - { name: intro, label: Intro, widget: text }
+
+          - name: about
+            label: About
+            widget: object
+            collapsed: true
+            fields:
+              - { name: lede, label: Main paragraph, widget: text }
+              - { name: body, label: Second paragraph, widget: text }
+
+          - name: marquee
+            label: Scrolling banner
+            label_singular: Word
+            widget: list
+            field: { name: word, label: Word, widget: string }
+
+          - name: contact
+            label: Contact
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: title_accent, label: Title second line, widget: string }
+              - { name: text, label: Text, widget: text }
+
+          - name: site
+            label: Search engine text
+            widget: object
+            collapsed: true
+            fields:
+              - { name: description, label: Description, widget: text }

@@ -1,0 +1,327 @@
+{# Page layout. Text lives in content/resume.json; run _src/build.py to build. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ person.name }} — {{ person.headline }}</title>
+  <meta name="description" content="{{ site.description }}" />
+  <meta name="theme-color" content="#0b0b09" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B0B09'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' fill='%23C8F04B' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-name">{{ person.name | upper }}</span>
+      <span class="preloader-tick mono" id="preloaderTick">000</span>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- grain + grid overlays -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="nav-logo" data-hover>{% for word in person.name.split() %}{{ word[0] }}{% endfor %}<span class="accent">.</span></a>
+
+    <nav class="nav-links" aria-label="Primary">
+{% for s in sections %}
+      <a href="#{{ s.id }}" data-hover data-nav="{{ s.id }}">{{ s.label }}</a>
+{% endfor %}
+    </nav>
+
+    <div class="nav-meta mono">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>{{ person.location.split(',')[0] }}&nbsp;·&nbsp;<span id="navClock">--:--</span></span>
+    </div>
+
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" data-hover>
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- mobile overlay menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+{% for s in sections %}
+      <a href="#{{ s.id }}"><span class="mono">{{ s.index }}</span>{{ s.label }}</a>
+{% endfor %}
+    </nav>
+    <div class="mobile-menu-foot mono">{{ person.email }}</div>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow mono" data-reveal>
+          <span class="eyebrow-diamond" aria-hidden="true">◆</span>
+          {{ hero.eyebrow }}
+        </p>
+
+        <h1 class="hero-title" aria-label="{{ person.name }}">
+          <span class="hero-line"><span class="split" data-split>{{ person.name.split()[0] | upper }}</span></span>
+          <span class="hero-line hero-line--outline"><span class="split" data-split>{{ person.name.split()[1:] | join(' ') | upper }}</span></span>
+        </h1>
+
+        <div class="hero-lower">
+          <p class="hero-sub" data-reveal>
+            {{ hero.intro | rich }}
+          </p>
+
+          <div class="hero-meta" data-reveal>
+            <div class="hero-meta-item mono">
+              <span class="hero-meta-label">Based in</span>
+              <span>{{ person.location }}{% if person.country %} — {{ person.country }}{% endif %}</span>
+            </div>
+            <div class="hero-meta-item mono">
+              <span class="hero-meta-label">Currently</span>
+              <span>{{ person.currently }}</span>
+            </div>
+            <div class="hero-meta-item mono">
+              <span class="hero-meta-label">Status</span>
+              <span><span class="status-dot" aria-hidden="true"></span> {{ person.status }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- decorative sparkline -->
+        <svg class="hero-spark" viewBox="0 0 640 220" fill="none" aria-hidden="true" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#C8F04B" stop-opacity="0.16" />
+              <stop offset="1" stop-color="#C8F04B" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path id="sparkArea" d="M0 200 L60 178 L120 186 L180 150 L240 158 L300 118 L360 130 L420 88 L480 96 L540 52 L640 20 L640 220 L0 220 Z" fill="url(#sparkFill)"/>
+          <path id="sparkLine" d="M0 200 L60 178 L120 186 L180 150 L240 158 L300 118 L360 130 L420 88 L480 96 L540 52 L640 20" stroke="#C8F04B" stroke-width="2"/>
+          <circle id="sparkDot" cx="640" cy="20" r="4" fill="#C8F04B"/>
+        </svg>
+      </div>
+
+      <a href="#about" class="scroll-cue mono" data-hover data-reveal>
+        <span>Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+{% for copy in range(2) %}
+        <span>{% for word in marquee %}{{ word }} <i>◆</i> {% endfor %}&nbsp;</span>
+{% endfor %}
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="section-head">
+        <span class="section-index mono" data-reveal>({{ index.about }})</span>
+        <h2 class="section-title" data-reveal>About</h2>
+      </div>
+
+      <div class="about-grid">
+        <p class="about-lede" data-reveal>
+          {{ about.lede | rich }}
+        </p>
+        <p class="about-body" data-reveal>
+          {{ about.body | rich }}
+        </p>
+      </div>
+    </section>
+
+{% if index.experience is defined %}
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience">
+      <div class="section-head">
+        <span class="section-index mono" data-reveal>({{ index.experience }})</span>
+        <h2 class="section-title" data-reveal>Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-rail" aria-hidden="true"><span class="timeline-progress" id="timelineProgress"></span></div>
+
+{% for job in experience %}
+        <article class="job" data-reveal>
+          <div class="job-head">
+            <div>
+              <h3 class="job-company">{{ job.company }}</h3>
+              <p class="job-role">{{ job.role | rich }}</p>
+            </div>
+            <div class="job-when mono">
+              <span>{{ job.start }} — {{ job.end }}</span>
+              <span class="job-where">{{ job.location }}</span>
+            </div>
+          </div>
+          <ul class="job-points">
+{% for point in job.points %}
+            <li>{{ point | rich }}</li>
+{% endfor %}
+          </ul>
+{% if job.tags %}
+          <div class="job-tags mono">
+            {% for tag in job.tags %}<span>{{ tag }}</span>{% endfor %}
+
+          </div>
+{% endif %}
+        </article>
+{% endfor %}
+      </div>
+    </section>
+{% endif %}
+
+{% if index.projects is defined %}
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="section-head">
+        <span class="section-index mono" data-reveal>({{ index.projects }})</span>
+        <h2 class="section-title" data-reveal>Projects</h2>
+      </div>
+
+      <div class="project-grid" data-reveal-group>
+{% for project in projects %}
+        <article class="edu-card project-card" data-hover-card>
+          <span class="edu-when mono">{{ project.date }}</span>
+          <h3>{{ project.title }}</h3>
+          <p class="edu-degree">{{ project.summary | rich }}</p>
+          <ul class="job-points">
+{% for point in project.points %}
+            <li>{{ point | rich }}</li>
+{% endfor %}
+          </ul>
+          <div class="job-tags mono">
+            {% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}
+
+          </div>
+          {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" data-hover class="project-link mono">View project ↗</a>{% endif %}
+
+        </article>
+{% endfor %}
+      </div>
+    </section>
+{% endif %}
+
+{% if index.skills is defined %}
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="section-head">
+        <span class="section-index mono" data-reveal>({{ index.skills }})</span>
+        <h2 class="section-title" data-reveal>Toolkit</h2>
+      </div>
+
+      <div class="skills-grid" data-reveal-group>
+{% for group in skills %}
+        <div class="skill-card" data-hover-card>
+          <span class="skill-index mono">{{ '%02d' % loop.index }}</span>
+          <h3>{{ group.title }}</h3>
+          <ul>
+{% for item in group['items'] %}
+            <li>{{ item }}</li>
+{% endfor %}
+          </ul>
+        </div>
+{% endfor %}
+      </div>
+
+{% if certifications %}
+      <div class="cert-list">
+{% for cert in certifications %}
+{% set tag = 'a' if cert.url else 'div' %}
+        <{{ tag }} class="cert-bar"{% if cert.url %} href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" data-hover{% endif %} data-reveal>
+          {% if cert.badge %}<span class="cert-badge mono">{{ cert.badge }}</span>{% endif %}
+
+          <span class="cert-text">{{ cert.name }}</span>
+          {% if cert.url %}<span class="cert-arrow" aria-hidden="true">↗</span>{% endif %}
+
+        </{{ tag }}>
+{% endfor %}
+      </div>
+{% endif %}
+    </section>
+{% endif %}
+
+{% if index.education is defined %}
+    <!-- ============ EDUCATION ============ -->
+    <section class="section education" id="education">
+      <div class="section-head">
+        <span class="section-index mono" data-reveal>({{ index.education }})</span>
+        <h2 class="section-title" data-reveal>Education</h2>
+      </div>
+
+      <div class="edu-grid" data-reveal-group>
+{% for edu in education %}
+        <article class="edu-card" data-hover-card>
+          <span class="edu-when mono">{{ edu.start }} — {{ edu.end }}</span>
+          <h3>{{ edu.school }}</h3>
+          <p class="edu-degree">{{ edu.degree | rich }}</p>
+          {% if edu.note %}<p class="edu-note">{{ edu.note }}</p>{% endif %}
+
+          <span class="edu-where mono">{{ edu.location }}</span>
+        </article>
+{% endfor %}
+      </div>
+    </section>
+{% endif %}
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-inner">
+        <span class="section-index mono" data-reveal>({{ index.contact }})&nbsp;&nbsp;Contact</span>
+        <h2 class="contact-title" data-reveal>
+          {{ contact.title }}<br /><em>{{ contact.title_accent }}</em>
+        </h2>
+        <p class="contact-sub" data-reveal>
+          {{ contact.text }}
+        </p>
+
+        <a href="mailto:{{ person.email }}" class="contact-cta" data-magnetic data-hover data-reveal>
+          <span>{{ person.email }}</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="contact-links" data-reveal-group>
+{% if resume_url %}
+          <a href="{{ resume_url }}" target="_blank" rel="noopener noreferrer" data-hover class="contact-link mono">Resume ↗</a>
+{% endif %}
+{% if person.linkedin %}
+          <a href="{{ person.linkedin }}" target="_blank" rel="noopener noreferrer" data-hover class="contact-link mono">LinkedIn ↗</a>
+{% endif %}
+{% if person.phone %}
+          <a href="tel:+1{{ person.phone | replace('(', '') | replace(')', '') | replace('-', '') | replace(' ', '') }}" data-hover class="contact-link mono">{{ person.phone }}</a>
+{% endif %}
+{% for cert in certifications if cert.url and cert.badge %}
+          <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" data-hover class="contact-link mono">{{ cert.badge }} Credential ↗</a>
+{% endfor %}
+        </div>
+      </div>
+
+      <footer class="site-foot">
+        <span class="mono">© {{ year }} {{ person.name }}</span>
+        <span class="mono">{{ person.location }} — <span id="footClock">--:--</span></span>
+        <a href="#hero" class="mono" data-hover>Back to top ↑</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

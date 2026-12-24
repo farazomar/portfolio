@@ -1,6 +1,6 @@
 /* ============================================================
    Faraz Omar — Portfolio interactions
-   GSAP + ScrollTrigger + Lenis, custom cursor, counters
+   GSAP + ScrollTrigger + Lenis, custom cursor
    ============================================================ */
 
 (function () {
@@ -42,6 +42,7 @@
         mobileMenu.classList.remove("is-open");
         burger.classList.remove("is-open");
         burger.setAttribute("aria-expanded", "false");
+        mobileMenu.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
       })
     );
@@ -261,26 +262,6 @@
       );
     });
 
-    /* Stat counters */
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const end = parseFloat(el.dataset.count);
-      const obj = { v: 0 };
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 88%",
-        once: true,
-        onEnter: () =>
-          gsap.to(obj, {
-            v: end,
-            duration: 1.8,
-            ease: "power2.out",
-            onUpdate: () => {
-              el.textContent = Math.round(obj.v).toLocaleString("en-CA");
-            },
-          }),
-      });
-    });
-
     /* Experience timeline progress */
     const progress = document.getElementById("timelineProgress");
     if (progress) {
@@ -342,10 +323,9 @@
     });
 
     /* Active nav link per section */
-    ["about", "experience", "skills", "education", "contact"].forEach((id) => {
-      const section = document.getElementById(id);
-      const link = document.querySelector(`[data-nav="${id}"]`);
-      if (!section || !link) return;
+    document.querySelectorAll("[data-nav]").forEach((link) => {
+      const section = document.getElementById(link.dataset.nav);
+      if (!section) return;
       ScrollTrigger.create({
         trigger: section,
         start: "top 45%",
