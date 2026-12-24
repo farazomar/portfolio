@@ -1,34 +1,26 @@
 {
-  "person": {
-    "name": "Faraz Omar",
-    "headline": "Machine Learning Engineer",
-    "location": "Brampton, ON",
-    "country": "Canada",
-    "currently": "Supply Chain Replenishment Analyst @ Loblaw",
-    "status": "Open to opportunities",
-    "email": "farazomar4@gmail.com",
-    "phone": "(438) 467-1600",
-    "linkedin": "https://www.linkedin.com/in/faraz-omar",
-    "resume_pdf": ""
-  },
-  "site": {
-    "description": "Faraz Omar — Machine Learning Engineer in Brampton, Ontario. Building AI agents, forecasting workflows and data pipelines with Python and SQL."
-  },
-  "hero": {
-    "eyebrow": "Machine Learning Engineer — PL-300 certified",
-    "intro": "I build *AI agents*, *forecasting workflows* and data pipelines that take manual work off people's plates — currently at Loblaw Companies, where a request posted in Microsoft Teams comes back as a finished report."
-  },
-  "marquee": ["Python", "SQL", "LangChain", "LangGraph", "Deep Learning", "MLOps", "Demand Forecasting", "ETL Pipelines", "Power BI"],
-  "about": {
-    "lede": "I work *between* business and technical teams — turning messy operational data into models, agents and pipelines that people actually use.",
-    "body": "My background is industrial engineering, which means I think in systems: where the bottleneck is, why the error keeps happening, and what a process should look like once the manual steps are scripted away."
-  },
   "experience": [
+    {
+      "company": "Loblaw Companies Limited",
+      "role": "Machine Learning Software Developer I",
+      "start": "Nov 2026",
+      "end": "Present",
+      "location": "Brampton, On",
+      "points": [
+        "Integrated LiteLLM as a unified model gateway alongside Qdrant collections, Points API operations, and metadata payload filters for scoped semantic retrieval, keeping embedding widths aligned with vector index dimensions",
+        "Operated containerized ML workloads on Kubernetes (Deployments, ConfigMaps, Secrets, webhooks) with ArgoCD and environment-specific Helm values under GitOps, integrated GCS and Pub/Sub under least-privilege IAM and Workload Identity, and instrumented services with OpenTelemetry metrics and traces."
+      ],
+      "tags": [
+        "Python",
+        "Model Context Protocol (MCP)",
+        "LiteLLM"
+      ]
+    },
     {
       "company": "Loblaw Companies Limited",
       "role": "*Supply Chain Replenishment* Analyst",
       "start": "Jun 2025",
-      "end": "Present",
+      "end": "Nov 2026",
       "location": "Brampton, ON",
       "points": [
         "Designed and implemented an automated **Text-to-Report Agent** that picks up report requests from Microsoft Teams, runs the data processing and report generation on a virtual machine, and emails the published report to the requester — reducing manual reporting effort and turnaround time.",
@@ -36,7 +28,14 @@
         "Built optimized SQL queries and Python scripts that automate **ETL workflows** and weekly reporting, improving data accessibility and speeding up ad-hoc business requests.",
         "Analyzed large-scale transactional and inventory datasets in SQL, producing insights that improved replenishment accuracy and product availability and reduced stockouts across multiple categories."
       ],
-      "tags": ["Python", "SQL", "AI Agents", "ETL", "Forecast APIs", "Blue Yonder", "Microsoft Teams"]
+      "tags": [
+        "Python",
+        "SQL",
+        "AI Agents",
+        "ETL",
+        "Forecast APIs",
+        "Blue Yonder"
+      ]
     },
     {
       "company": "Abs Manufacturing Ltd",
@@ -50,7 +49,15 @@
         "Partnered with BI managers and operations teams to analyze large-scale customer transaction data, identifying purchase behavior trends and demand patterns across multiple locations.",
         "Engineered interactive **Power BI dashboards** tracking customer retention, quality metrics and operational performance for senior leadership."
       ],
-      "tags": ["Python", "SQL", "Forecasting", "ETL", "EDA", "Power BI", "Excel"]
+      "tags": [
+        "Python",
+        "SQL",
+        "Forecasting",
+        "ETL",
+        "EDA",
+        "Power BI",
+        "Excel"
+      ]
     }
   ],
   "projects": [
@@ -62,26 +69,58 @@
         "Identifies faulty products in the early stages of the manufacturing cycle.",
         "Designed to reduce the resources wasted on defective units."
       ],
-      "tags": ["CNN", "Deep Learning", "Manufacturing"],
+      "tags": [
+        "CNN",
+        "Deep Learning",
+        "Manufacturing"
+      ],
       "url": ""
     }
   ],
   "skills": [
     {
       "title": "ML & AI",
-      "items": ["Supervised & unsupervised learning", "Deep learning", "MLOps · LLMOps", "DVC", "Time-series forecasting", "Hypothesis testing · A/B testing"]
+      "items": [
+        "Supervised & unsupervised learning",
+        "Deep learning",
+        "MLOps · LLMOps",
+        "DVC",
+        "Time-series forecasting",
+        "Hypothesis testing · A/B testing"
+      ]
     },
     {
       "title": "LLM Frameworks",
-      "items": ["LangChain", "LangGraph", "LangSmith", "LlamaIndex", "HuggingFace", "AutoGen · Haystack"]
+      "items": [
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "LlamaIndex",
+        "HuggingFace",
+        "AutoGen · Haystack"
+      ]
     },
     {
       "title": "Data & Cloud",
-      "items": ["Python · SQL", "ETL pipelines · APIs", "MySQL · SQL Server (SSMS, SSAS)", "Oracle SQL · Teradata", "GCP · Kubernetes", "Git · CI/CD"]
+      "items": [
+        "Python · SQL",
+        "ETL pipelines · APIs",
+        "MySQL · SQL Server (SSMS, SSAS)",
+        "Oracle SQL · Teradata",
+        "GCP · Kubernetes",
+        "Git · CI/CD"
+      ]
     },
     {
       "title": "BI & Analytics",
-      "items": ["Power BI · DAX", "Tableau", "EDA · descriptive statistics", "SAP · JDA · IPFR", "Requirements gathering · QA · UAT", "Agile · Scrum · JIRA"]
+      "items": [
+        "Power BI · DAX",
+        "Tableau",
+        "EDA · descriptive statistics",
+        "SAP · JDA · IPFR",
+        "Requirements gathering · QA · UAT",
+        "Agile · Scrum · JIRA"
+      ]
     }
   ],
   "certifications": [
@@ -90,8 +129,16 @@
       "name": "Microsoft Certified — Power BI Data Analyst Associate",
       "url": "https://learn.microsoft.com/api/credentials/share/en-gb/FarazOmar-9012/9CE67602448522D6?sharingId=9893B5D0582226C"
     },
-    { "badge": "", "name": "Neural Networks and Deep Learning", "url": "" },
-    { "badge": "", "name": "Associate Data Analyst in SQL", "url": "" }
+    {
+      "badge": "",
+      "name": "Neural Networks and Deep Learning",
+      "url": ""
+    },
+    {
+      "badge": "",
+      "name": "Associate Data Analyst in SQL",
+      "url": ""
+    }
   ],
   "education": [
     {
@@ -111,9 +158,43 @@
       "location": "India"
     }
   ],
+  "person": {
+    "name": "Faraz Omar",
+    "headline": "Machine Learning Engineer",
+    "location": "Brampton, ON",
+    "country": "Canada",
+    "currently": "Machine Learning Software Developer I @ Loblaw",
+    "status": "Open to opportunities",
+    "email": "farazomar4@gmail.com",
+    "phone": "(438) 467-1600",
+    "linkedin": "https://www.linkedin.com/in/faraz-omar",
+    "resume_pdf": ""
+  },
+  "hero": {
+    "eyebrow": "Machine Learning Engineer — PL-300 certified",
+    "intro": "I build *AI agents*, *forecasting workflows* and data pipelines that take manual work off people's plates — currently at Loblaw Companies, where a request posted in Microsoft Teams comes back as a finished report."
+  },
+  "about": {
+    "lede": "I work *between* business and technical teams — turning messy operational data into models, agents and pipelines that people actually use.",
+    "body": "My background is industrial engineering, which means I think in systems: where the bottleneck is, why the error keeps happening, and what a process should look like once the manual steps are scripted away."
+  },
+  "marquee": [
+    "Python",
+    "SQL",
+    "LangChain",
+    "LangGraph",
+    "Deep Learning",
+    "MLOps",
+    "Demand Forecasting",
+    "ETL Pipelines",
+    "Power BI"
+  ],
   "contact": {
     "title": "Have data?",
     "title_accent": "Let's make it talk.",
     "text": "Open to machine learning, LLM and data engineering roles — or just a good conversation about automating the boring stuff."
+  },
+  "site": {
+    "description": "Faraz Omar — Machine Learning Engineer in Brampton, Ontario. Building AI agents, forecasting workflows and data pipelines with Python and SQL."
   }
 }
